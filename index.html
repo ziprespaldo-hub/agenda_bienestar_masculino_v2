@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Bienestar Masculino 365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --text-light: #000;
+            --bg-light: #fff;
+            --bg-secondary-light: #f9fafb;
+            --border-light: #e5e7eb;
+        }
+
+        body.dark-mode {
+            --text-light: #f3f4f6;
+            --bg-light: #111827;
+            --bg-secondary-light: #1f2937;
+            --border-light: #374151;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gray-300);
+        }
+
+        .dark-mode .btn-secondary {
+            background-color: var(--gray-700);
+            color: var(--gray-100);
+        }
+
+        .dark-mode .btn-secondary:hover {
+            background-color: var(--gray-600);
+        }
+
+        .btn-small {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: var(--bg-secondary-light);
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-secondary-light);
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Calendar View */
+        .calendar-container {
+            background-color: var(--bg-secondary-light);
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .calendar-nav button {
+            padding: 0.5rem 1rem;
+            background-color: var(--gray-200);
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .dark-mode .calendar-nav button {
+            background-color: var(--gray-700);
+            color: var(--gray-100);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            position: relative;
+            background-color: var(--bg-light);
+        }
+
+        .day-cell:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .day-cell.other-month {
+            color: var(--gray-300);
+            background-color: var(--bg-secondary-light);
+        }
+
+        .day-cell.has-entry {
+            font-weight: 700;
+        }
+
+        .day-cell.mood-1 { background-color: #fee2e2; }
+        .day-cell.mood-2 { background-color: #fecaca; }
+        .day-cell.mood-3 { background-color: #fca5a5; }
+        .day-cell.mood-4 { background-color: #f87171; }
+        .day-cell.mood-5 { background-color: #fbbf24; }
+        .day-cell.mood-6 { background-color: #fcd34d; }
+        .day-cell.mood-7 { background-color: #bfdbfe; }
+        .day-cell.mood-8 { background-color: #93c5fd; }
+        .day-cell.mood-9 { background-color: #60a5fa; }
+        .day-cell.mood-10 { background-color: #10b981; }
+
+        .dark-mode .day-cell.mood-1 { background-color: #7f1d1d; }
+        .dark-mode .day-cell.mood-2 { background-color: #991b1b; }
+        .dark-mode .day-cell.mood-3 { background-color: #b91c1c; }
+        .dark-mode .day-cell.mood-4 { background-color: #dc2626; }
+        .dark-mode .day-cell.mood-5 { background-color: #d97706; }
+        .dark-mode .day-cell.mood-6 { background-color: #ca8a04; }
+        .dark-mode .day-cell.mood-7 { background-color: #1e40af; }
+        .dark-mode .day-cell.mood-8 { background-color: #1e3a8a; }
+        .dark-mode .day-cell.mood-9 { background-color: #1e3a8a; }
+        .dark-mode .day-cell.mood-10 { background-color: #065f46; }
+
+        /* Kanban View */
+        .kanban-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kanban-column {
+            background-color: var(--bg-secondary-light);
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .kanban-column h3 {
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-600);
+        }
+
+        .kanban-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .kanban-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .kanban-card-date {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .kanban-card-mood {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+        }
+
+        .kanban-card-activity {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--bg-light);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-500);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .mood-slider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mood-slider input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #ef4444, #f59e0b, #10b981);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .mood-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .mood-slider input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .mood-value {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .suggestion-box {
+            background-color: #e0e7ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.375rem;
+        }
+
+        .dark-mode .suggestion-box {
+            background-color: #312e81;
+            border-left-color: #60a5fa;
+        }
+
+        .suggestion-box h4 {
+            font-size: 0.875rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .suggestion-box p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-tabs {
+                justify-content: center;
+            }
+
+            .calendar-grid {
+                gap: 0.25rem;
+            }
+
+            .day-cell {
+                font-size: 0.75rem;
+            }
+
+            .kanban-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utilities */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>📋 Agenda de Bienestar Masculino 365 Charly Cuantico</h1>
+        <div class="header-controls">
+            <button class="btn btn-secondary btn-small" id="exportBtn">📥 Exportar</button>
+            <button class="btn btn-secondary btn-small" id="importBtn">📤 Importar</button>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-view="calendar">📅 Calendario</button>
+        <button class="nav-tab" data-view="kanban">📊 Tablero Kanban</button>
+        <button class="nav-tab" data-view="list">📝 Lista</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <h3>Entradas Completadas</h3>
+                <div class="value" id="completedCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Ánimo Promedio</h3>
+                <div class="value" id="avgMood">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Racha de Días</h3>
+                <div class="value" id="streak">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Mes Actual</h3>
+                <div class="value" id="currentModule">-</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="monthFilter">Mes:</label>
+                <select id="monthFilter">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="stateFilter">Estado:</label>
+                <select id="stateFilter">
+                    <option value="">Todos</option>
+                    <option value="pending">Pendiente</option>
+                    <option value="completed">Completado</option>
+                    <option value="review">Revisión</option>
+                </select>
+            </div>
+            <button class="btn btn-primary btn-small" id="newEntryBtn">+ Nueva Entrada</button>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calendarView" class="calendar-container">
+            <div class="calendar-header">
+                <h2 id="calendarMonth">Enero 2026</h2>
+                <div class="calendar-nav">
+                    <button id="prevMonth">← Anterior</button>
+                    <button id="nextMonth">Siguiente →</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <!-- Kanban View -->
+        <div id="kanbanView" class="kanban-container hidden"></div>
+
+        <!-- List View -->
+        <div id="listView" class="hidden">
+            <div id="listContainer"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="entryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nueva Entrada</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="entryForm">
+                <!-- Suggestion Box -->
+                <div id="suggestionBox" class="suggestion-box hidden">
+                    <h4>💡 Sugerencia del Día pa ponerme vergas</h4>
+                    <p id="suggestionText"></p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entryDate">Fecha:</label>
+                        <input type="date" id="entryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entryModule">Módulo Temático:</label>
+                        <select id="entryModule" required>
+                            <option value="">Seleccionar...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Puntuación de Ánimo (1-10):</label>
+                    <div class="mood-slider">
+                        <input type="range" id="moodSlider" min="1" max="10" value="5">
+                        <span class="mood-value" id="moodValue">5</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Adherencia al Tratamiento:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="medication" name="medication">
+                            <label for="medication">Medicación</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="therapy" name="therapy">
+                            <label for="therapy">Terapia</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exercise" name="exercise">
+                            <label for="exercise">Ejercicio Físico</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity">Actividad Clave:</label>
+                    <input type="text" id="activity" placeholder="Ej: Llamada con familia, Caminata, Logro laboral">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Diario / Reflexión:</label>
+                    <textarea id="notes" placeholder="Escribe tus reflexiones del día..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="entryState">Estado:</label>
+                    <select id="entryState">
+                        <option value="pending">Pendiente</option>
+                        <option value="completed">Completado</option>
+                        <option value="review">Revisión</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="deleteBtn" style="display: none; background-color: var(--danger);">Eliminar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden input for file import -->
+    <input type="file" id="fileInput" accept=".json,.csv" style="display: none;">
+
+    <script>
+        // ==================== DAILY SUGGESTIONS DATABASE ====================
+        const DAILY_SUGGESTIONS = [
+            "Día 1: Identifica 3 emociones que sentiste hoy y nómbralas.",
+            "Día 2: Escribe en tu diario cómo se siente la 'tristeza' en tu cuerpo.",
+            "Día 3: Permítete sentir una emoción difícil sin juzgarla.",
+            "Día 4: Dibuja o garabatea cómo se ve tu estado de ánimo actual.",
+            "Día 5: Pregúntale a alguien cómo se siente realmente.",
+            "Día 6: Nombra un desencadenante emocional de la semana.",
+            "Día 7: Practica la respiración profunda durante 2 minutos al sentir tensión.",
+            "Día 8: Escribe una carta (que no enviarás) a una emoción que te molesta.",
+            "Día 9: Identifica la diferencia entre 'sentir' y 'ser' una emoción.",
+            "Día 10: Escucha una canción que refleje tu estado de ánimo actual.",
+            "Día 11: Reflexiona sobre cómo manejaste una frustración reciente.",
+            "Día 12: Anota 5 palabras para describir tu estado de ánimo sin usar 'bien' o 'mal'.",
+            "Día 13: Observa una emoción sin intentar cambiarla.",
+            "Día 14: ¿Qué necesita la emoción que sientes? (ej: descanso, validación).",
+            "Día 15: Identifica una emoción que evitas y por qué.",
+            "Día 16: Escribe un 'registro de pensamiento' simple (situación, emoción, pensamiento).",
+            "Día 17: Valida tu propia emoción: 'Es normal sentirme así'.",
+            "Día 18: Identifica una emoción positiva que sentiste hoy, por pequeña que sea.",
+            "Día 19: ¿Qué te enseñó una emoción difícil de hoy?",
+            "Día 20: Haz una pausa de 10 segundos antes de reaccionar a algo.",
+            "Día 21: Nombra un sentimiento que te cuesta expresar verbalmente.",
+            "Día 22: Identifica una emoción en un personaje de película o libro.",
+            "Día 23: ¿Cómo afecta tu emoción actual a tu postura corporal?",
+            "Día 24: Escribe una frase que resuma tu estado emocional del día.",
+            "Día 25: Identifica una necesidad no satisfecha detrás de una emoción negativa.",
+            "Día 26: Practica la 'aceptación radical' de un sentimiento.",
+            "Día 27: ¿Qué emoción te resulta más fácil sentir? ¿Y más difícil?",
+            "Día 28: Escribe sobre un momento en que te sentiste orgulloso de ti mismo.",
+            "Día 29: Intenta nombrar la emoción de otra persona con empatía.",
+            "Día 30: Haz un resumen de las emociones predominantes de Enero.",
+            "Día 31: Planifica una actividad placentera para mañana.",
+            "Día 32: Haz una tarea pendiente de menos de 5 minutos.",
+            "Día 33: Escucha tu álbum favorito de principio a fin.",
+            "Día 34: Prepara una comida sencilla que disfrutes.",
+            "Día 35: Organiza un cajón o un pequeño espacio de tu casa.",
+            "Día 36: Sal a caminar 10 minutos sin un destino fijo.",
+            "Día 37: Retoma un hobby que tenías abandonado por 15 minutos.",
+            "Día 38: Vístete con ropa que te haga sentir bien, aunque no salgas.",
+            "Día 39: Llama a un amigo para charlar sobre algo trivial.",
+            "Día 40: Mira un documental o serie que te interese.",
+            "Día 41: Haz una lista de 3 cosas que quieres lograr esta semana.",
+            "Día 42: Arregla algo pequeño que esté roto en casa.",
+            "Día 43: Visita un lugar nuevo en tu ciudad (parque, cafetería).",
+            "Día 44: Escribe 3 cosas que te salieron bien hoy.",
+            "Día 45: Dedica 30 minutos a leer un libro o artículo.",
+            "Día 46: Haz un estiramiento suave o yoga por 5 minutos.",
+            "Día 47: Planifica una actividad divertida para el fin de semana.",
+            "Día 48: Limpia tu escritorio o espacio de trabajo.",
+            "Día 49: Cocina una receta que nunca hayas intentado.",
+            "Día 50: Escucha un podcast educativo o inspirador.",
+            "Día 51: Envía un correo electrónico o mensaje de trabajo pendiente.",
+            "Día 52: Haz una lista de reproducción de música que te energice.",
+            "Día 53: Pasa 15 minutos al sol o al aire libre.",
+            "Día 54: Haz un presupuesto o revisa tus finanzas por 10 minutos.",
+            "Día 55: Escribe una meta a largo plazo y el primer paso para lograrla.",
+            "Día 56: Ayuda a alguien con una tarea pequeña.",
+            "Día 57: Tómate un café o té con calma, saboreándolo.",
+            "Día 58: Revisa tus fotos antiguas y recuerda un buen momento.",
+            "Día 59: Ve a dormir 30 minutos antes de lo habitual.",
+            "Día 60: Envía un mensaje de agradecimiento a un amigo.",
+            "Día 61: Llama a un familiar sin un motivo específico.",
+            "Día 62: Saluda a un vecino o compañero de trabajo.",
+            "Día 63: Acepta una invitación social que normalmente rechazarías.",
+            "Día 64: Haz un cumplido sincero a alguien.",
+            "Día 65: Ofrece tu ayuda a alguien que lo necesite.",
+            "Día 66: Escribe una lista de 3 personas que te apoyan.",
+            "Día 67: Ten una conversación profunda con alguien (no superficial).",
+            "Día 68: Desconecta de las redes sociales y conecta con alguien en persona.",
+            "Día 69: Envía un meme o chiste a alguien para hacerlo reír.",
+            "Día 70: Pasa tiempo con una mascota o animal.",
+            "Día 71: Pregúntale a alguien sobre su día y escucha activamente.",
+            "Día 72: Planifica una actividad social para la próxima semana.",
+            "Día 73: Escribe una lista de las cualidades que admiras en tus amigos.",
+            "Día 74: Perdona una pequeña ofensa o malentendido.",
+            "Día 75: Ten una cita (con tu pareja, amigo o contigo mismo).",
+            "Día 76: Únete a un grupo o comunidad en línea o local.",
+            "Día 77: Comparte una opinión o idea en una conversación.",
+            "Día 78: Evita quejarte hoy; enfócate en lo positivo al hablar.",
+            "Día 79: Llama a un amigo que no has visto en mucho tiempo.",
+            "Día 80: Haz un pequeño regalo o detalle a alguien.",
+            "Día 81: Practica la escucha reflexiva (repite lo que te dicen).",
+            "Día 82: Escribe una nota de aprecio a un colega.",
+            "Día 83: Ten una conversación sobre un tema que te apasiona.",
+            "Día 84: Pasa 1 hora sin revisar tu teléfono en compañía.",
+            "Día 85: Sonríe a 3 extraños hoy.",
+            "Día 86: Haz un plan para ser voluntario en el futuro.",
+            "Día 87: Pide un favor pequeño a alguien.",
+            "Día 88: Escribe 3 cosas que aprendiste de alguien hoy.",
+            "Día 89: Cena con alguien y enfócate solo en la conversación.",
+            "Día 90: Reflexiona sobre cómo te sentiste al conectar con otros este mes.",
+            "Día 91: Haz una lista de tus 3 principales fuentes de estrés.",
+            "Día 92: Practica la técnica de respiración 4-7-8 por 5 minutos.",
+            "Día 93: Di 'no' a una solicitud que te sobrecargaría.",
+            "Día 94: Tómate un 'micro-descanso' de 5 minutos cada hora de trabajo.",
+            "Día 95: Escucha música relajante o sonidos de la naturaleza.",
+            "Día 96: Identifica algo que puedes delegar o posponer.",
+            "Día 97: Haz un ejercicio de relajación muscular progresiva.",
+            "Día 98: Pasa 15 minutos en silencio total.",
+            "Día 99: Bebe un vaso de agua conscientemente.",
+            "Día 100: Escribe tus preocupaciones en un papel y luego rómpelo.",
+            "Día 101: Haz una actividad física intensa para liberar tensión.",
+            "Día 102: Revisa tu agenda y elimina una actividad no esencial.",
+            "Día 103: Date un baño o ducha caliente y relájate.",
+            "Día 104: Practica un hobby que te absorba por completo (flow).",
+            "Día 105: Haz una lista de 5 cosas que están bajo tu control.",
+            "Día 106: Limita tu consumo de noticias o redes sociales hoy.",
+            "Día 107: Usa un aceite esencial o aroma que te calme.",
+            "Día 108: Pide ayuda a un amigo o colega con una tarea.",
+            "Día 109: Haz un plan de acción para una preocupación específica.",
+            "Día 110: Ríete a carcajadas (mira un video divertido).",
+            "Día 111: Estira tu cuerpo, especialmente cuello y hombros.",
+            "Día 112: Practica la gratitud (nombra 3 cosas por las que estás agradecido).",
+            "Día 113: Haz una pausa para mirar el cielo o las nubes.",
+            "Día 114: Define un límite de tiempo para una tarea estresante.",
+            "Día 115: Evita la cafeína después del mediodía.",
+            "Día 116: Escribe una frase tranquilizadora para repetirte.",
+            "Día 117: Haz un ejercicio de visualización guiada.",
+            "Día 118: Ordena un espacio que te cause ansiedad visual.",
+            "Día 119: Tómate un día libre de 'deberías' y haz lo que te apetezca.",
+            "Día 120: Evalúa tu nivel de estrés del 1 al 10 y anótalo.",
+            "Día 121: Cena ligero y al menos 2 horas antes de acostarte.",
+            "Día 122: Evita pantallas (móvil, tablet) 1 hora antes de dormir.",
+            "Día 123: Bebe 8 vasos de agua hoy.",
+            "Día 124: Come una porción de verduras en cada comida.",
+            "Día 125: Establece una hora fija para acostarte y levántate a la misma hora.",
+            "Día 126: Asegúrate de que tu habitación esté oscura y fresca.",
+            "Día 127: Reemplaza una bebida azucarada por agua o té.",
+            "Día 128: Haz una lista de 3 alimentos saludables que disfrutas.",
+            "Día 129: Evita la cafeína después de las 2 PM.",
+            "Día 130: Haz un ritual de relajación de 15 minutos antes de dormir.",
+            "Día 131: Come una porción de proteína en el desayuno.",
+            "Día 132: Si te despiertas, levántate y lee hasta que te dé sueño.",
+            "Día 133: Come una fruta o verdura de un color que no sueles comer.",
+            "Día 134: Evita las siestas largas (máximo 30 minutos).",
+            "Día 135: Planifica tus comidas para mañana.",
+            "Día 136: Reduce el consumo de alimentos procesados hoy.",
+            "Día 137: Haz un estiramiento suave antes de acostarte.",
+            "Día 138: Intenta no comer mientras ves televisión o trabajas.",
+            "Día 139: Escribe 3 cosas que te preocupan antes de acostarte y déjalas ahí.",
+            "Día 140: Come despacio y mastica bien cada bocado.",
+            "Día 141: Revisa tu colchón y almohada, ¿necesitas un cambio?",
+            "Día 142: Prepara un snack saludable para el trabajo o la tarde.",
+            "Día 143: Evita el alcohol hoy.",
+            "Día 144: Haz una lista de los beneficios de dormir bien.",
+            "Día 145: Intenta un día de ayuno intermitente suave (ej: 12 horas).",
+            "Día 146: Haz 10 minutos de meditación antes de dormir.",
+            "Día 147: Come un alimento rico en fibra.",
+            "Día 148: Siestas de poder: 10-20 minutos máximo.",
+            "Día 149: Prepara una infusión relajante antes de acostarte.",
+            "Día 150: Evalúa tu energía del día y cómo se relaciona con tu sueño.",
+            "Día 151: Comprométete a una hora de sueño constante para la próxima semana.",
+            "Día 152: Camina 30 minutos a paso rápido.",
+            "Día 153: Haz 10 flexiones y 10 sentadillas.",
+            "Día 154: Prueba una clase de ejercicio en línea gratuita.",
+            "Día 155: Sube las escaleras en lugar del ascensor.",
+            "Día 156: Haz 15 minutos de estiramiento o movilidad articular.",
+            "Día 157: Baila tu canción favorita en casa.",
+            "Día 158: Planifica tu rutina de ejercicios para la semana.",
+            "Día 159: Haz una caminata en la naturaleza o un parque.",
+            "Día 160: Intenta un nuevo deporte o actividad física.",
+            "Día 161: Haz una pausa activa de 5 minutos en el trabajo.",
+            "Día 162: Bebe agua antes, durante y después del ejercicio.",
+            "Día 163: Haz un circuito de 3 ejercicios con tu propio peso.",
+            "Día 164: Haz jardinería o una actividad física en casa.",
+            "Día 165: Haz una lista de los beneficios mentales del ejercicio.",
+            "Día 166: Corre o trota por 15 minutos.",
+            "Día 167: Practica el equilibrio (ej: pararte en un pie).",
+            "Día 168: Haz una rutina de ejercicios con un amigo.",
+            "Día 169: Haz 3 series de planchas (plank).",
+            "Día 170: Estaciona lejos para caminar más.",
+            "Día 171: Haz un ejercicio de respiración y movimiento (ej: Tai Chi).",
+            "Día 172: Haz una actividad que te recuerde a tu infancia (ej: saltar).",
+            "Día 173: Mide tu ritmo cardíaco antes y después del ejercicio.",
+            "Día 174: Haz una caminata al atardecer o amanecer.",
+            "Día 175: Haz 20 minutos de natación o bicicleta.",
+            "Día 176: Haz una lista de reproducción para motivarte a hacer ejercicio.",
+            "Día 177: Haz un ejercicio de coordinación (ej: malabares).",
+            "Día 178: Haz 10 minutos de ejercicios de fortalecimiento del core.",
+            "Día 179: Evalúa cómo te sientes después de hacer ejercicio.",
+            "Día 180: Comprométete a 3 días de ejercicio la próxima semana.",
+            "Día 181: Haz un estiramiento profundo de todo el cuerpo.",
+            "Día 182: Nombra 3 valores fundamentales en tu vida (ej: honestidad, familia).",
+            "Día 183: ¿Qué tipo de hombre quieres ser? Escribe 3 adjetivos.",
+            "Día 184: Haz una lista de 5 cosas que te dan significado.",
+            "Día 185: ¿Qué legado quieres dejar? Escribe una frase.",
+            "Día 186: Haz una actividad alineada con uno de tus valores.",
+            "Día 187: Escribe una meta a largo plazo que te entusiasme.",
+            "Día 188: ¿Qué harías si el miedo no existiera?",
+            "Día 189: Identifica una persona que te inspira y por qué.",
+            "Día 190: ¿Qué te hace sentir más auténtico?",
+            "Día 191: Haz una lista de tus fortalezas y talentos.",
+            "Día 192: ¿Qué te gustaría aprender o dominar en los próximos 5 años?",
+            "Día 193: Haz una donación o ayuda a una causa que te importe.",
+            "Día 194: Escribe una 'declaración de propósito' personal.",
+            "Día 195: ¿Qué te detiene de vivir según tus valores?",
+            "Día 196: Pasa 30 minutos en la naturaleza y reflexiona.",
+            "Día 197: Haz una lista de tus logros, grandes y pequeños.",
+            "Día 198: ¿Qué te gustaría que dijeran de ti en tu funeral?",
+            "Día 199: Haz un plan de acción para un objetivo de 3 meses.",
+            "Día 200: ¿Qué te apasiona? Dedícale tiempo hoy.",
+            "Día 201: Escribe sobre un momento en que fuiste valiente.",
+            "Día 202: ¿Qué sacrificio estás dispuesto a hacer por tu propósito?",
+            "Día 203: Haz una lista de 3 cosas que puedes hacer para mejorar tu comunidad.",
+            "Día 204: ¿Qué es lo que más valoras en tus relaciones?",
+            "Día 205: Escribe una carta a tu 'yo' de 10 años.",
+            "Día 206: Haz una lista de tus responsabilidades y evalúa si te sirven.",
+            "Día 207: ¿Qué te hace sentir más vivo?",
+            "Día 208: Define tu 'éxito' en tus propios términos.",
+            "Día 209: Haz una lista de 3 cosas que puedes dejar de hacer.",
+            "Día 210: ¿Qué te gustaría que fuera diferente en el mundo?",
+            "Día 211: Haz un mapa mental de tus valores y cómo se conectan.",
+            "Día 212: Comprométete a una acción diaria alineada con tu propósito.",
+            "Día 213: Trátate a ti mismo como tratarías a un buen amigo.",
+            "Día 214: Escribe una lista de tus errores y luego perdóname por ellos.",
+            "Día 215: Reconoce un momento de sufrimiento y date consuelo.",
+            "Día 216: Haz una pausa y pregúntate: '¿Qué necesito ahora mismo?'",
+            "Día 217: Escribe una frase de auto-compasión para repetirte.",
+            "Día 218: Recuerda que la imperfección es parte de la experiencia humana.",
+            "Día 219: Haz algo que te nutra (ej: un masaje, tu comida favorita).",
+            "Día 220: Evita la autocrítica por un error menor.",
+            "Día 221: Escribe sobre una experiencia de fracaso y lo que aprendiste.",
+            "Día 222: Haz un gesto físico de consuelo (ej: poner la mano en el corazón).",
+            "Día 223: Identifica tu 'voz crítica' y dale un nombre tonto.",
+            "Día 224: Date permiso para descansar sin sentir culpa.",
+            "Día 225: Escribe 3 cosas que te gustan de tu personalidad.",
+            "Día 226: Practica la bondad hacia ti mismo en un momento difícil.",
+            "Día 227: ¿Qué te diría tu 'yo' más sabio?",
+            "Día 228: Haz una lista de tus necesidades no negociables.",
+            "Día 229: Escribe sobre un momento en que fuiste demasiado duro contigo mismo.",
+            "Día 230: Date un pequeño lujo o capricho.",
+            "Día 231: Practica la 'humanidad compartida' (todos sufrimos).",
+            "Día 232: Haz una lista de 5 cosas que haces bien.",
+            "Día 233: Escribe una carta de apoyo a ti mismo.",
+            "Día 234: Perdónate por algo que hiciste en el pasado.",
+            "Día 235: Haz una pausa de 1 minuto para sentir tu cuerpo.",
+            "Día 236: ¿Qué te hace sentir más vulnerable? Acepta esa parte.",
+            "Día 237: Haz una lista de 3 cosas que puedes hacer para cuidarte hoy.",
+            "Día 238: Date permiso para no ser productivo por un rato.",
+            "Día 239: Escribe sobre un momento en que te sentiste amado.",
+            "Día 240: Haz una actividad que te recuerde tu valor.",
+            "Día 241: ¿Qué necesitas soltar para ser más amable contigo?",
+            "Día 242: Haz un resumen de cómo practicaste la auto-compasión este mes.",
+            "Día 243: Comprométete a una acción diaria de auto-cuidado.",
+            "Día 244: Practica decir 'No' de forma amable pero firme.",
+            "Día 245: Escucha activamente a alguien sin interrumpir.",
+            "Día 246: Expresa una necesidad o deseo claramente a alguien.",
+            "Día 247: Usa 'Yo siento...' en lugar de 'Tú haces...'.",
+            "Día 248: Pide una aclaración en una conversación.",
+            "Día 249: Haz un cumplido sincero a un colega.",
+            "Día 250: Evita el sarcasmo o la ironía hoy.",
+            "Día 251: Escribe 3 cosas que quieres decir en una conversación difícil.",
+            "Día 252: Practica la asertividad al pedir un cambio.",
+            "Día 253: Evita hablar mal de ti mismo o de otros.",
+            "Día 254: Haz contacto visual mientras hablas con alguien.",
+            "Día 255: Escribe un correo electrónico o mensaje claro y conciso.",
+            "Día 256: ¿Qué te resulta más difícil comunicar? Reflexiona.",
+            "Día 257: Practica la empatía (ponte en el lugar del otro).",
+            "Día 258: Haz una pregunta abierta para fomentar la conversación.",
+            "Día 259: Evita el lenguaje corporal cerrado (brazos cruzados).",
+            "Día 260: Acepta un cumplido sin restarle importancia.",
+            "Día 261: Haz una pausa antes de responder a una crítica.",
+            "Día 262: Escribe una lista de 3 cosas que te gustaría mejorar al comunicarte.",
+            "Día 263: Pide disculpas sinceramente por un error.",
+            "Día 264: Practica la 'validación' (reconoce el sentimiento del otro).",
+            "Día 265: Evita las generalizaciones ('siempre', 'nunca').",
+            "Día 266: Ten una conversación sobre un tema neutral con un extraño.",
+            "Día 267: Escribe un mensaje de texto que evite malentendidos.",
+            "Día 268: Practica la escucha sin preparar tu respuesta.",
+            "Día 269: ¿Cómo te sientes después de una conversación honesta?",
+            "Día 270: Haz una lista de 3 cosas que te gustaría comunicar a tu terapeuta.",
+            "Día 271: Evita el lenguaje pasivo-agresivo hoy.",
+            "Día 272: Haz una pregunta sobre el futuro de alguien.",
+            "Día 273: Evalúa tu comunicación del día (¿fui claro y respetuoso?).",
+            "Día 274: Haz una pausa de 5 minutos para notar 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles, 1 que saboreas.",
+            "Día 275: Come una comida en completo silencio, prestando atención a los sabores.",
+            "Día 276: Haz una caminata consciente, notando el movimiento de tus pies.",
+            "Día 277: Lava los platos o haz una tarea doméstica con plena atención.",
+            "Día 278: Haz 10 minutos de meditación de atención a la respiración.",
+            "Día 279: Observa un objeto (una flor, una piedra) por 2 minutos.",
+            "Día 280: Presta atención a la sensación del agua en tu ducha.",
+            "Día 281: Haz una pausa para notar los sonidos lejanos.",
+            "Día 282: Conduce o viaja sin escuchar música ni podcasts.",
+            "Día 283: Siente la ropa en tu piel y la silla bajo tu cuerpo.",
+            "Día 284: Haz una lista de 3 momentos en que estuviste 'en piloto automático'.",
+            "Día 285: Haz una pausa para notar tu postura corporal.",
+            "Día 286: Practica la 'meditación de bondad amorosa' (desea bien a alguien).",
+            "Día 287: Pasa 15 minutos sin hacer nada, solo 'ser'.",
+            "Día 288: Haz una pausa antes de abrir una puerta.",
+            "Día 289: Presta atención a la sensación de la gravedad.",
+            "Día 290: Haz una pausa para notar el sabor de tu bebida.",
+            "Día 291: Haz una lista de 3 cosas que te perdiste por estar distraído.",
+            "Día 292: Concéntrate en un solo sentido (ej: solo el oído) por 5 minutos.",
+            "Día 293: Haz una pausa para notar la luz y las sombras.",
+            "Día 294: Practica el 'escaneo corporal' antes de dormir.",
+            "Día 295: Haz una actividad creativa (dibujar, escribir) con atención plena.",
+            "Día 296: ¿Dónde está tu mente ahora mismo? Tráela de vuelta al presente.",
+            "Día 297: Haz una pausa para notar la temperatura del aire.",
+            "Día 298: Haz una lista de 3 cosas que te anclan al presente.",
+            "Día 299: Practica la gratitud consciente por algo pequeño.",
+            "Día 300: Haz una pausa para notar la transición entre actividades.",
+            "Día 301: ¿Qué te dice tu cuerpo en este momento?",
+            "Día 302: Haz una pausa para notar la sensación de tu respiración.",
+            "Día 303: Pasa 10 minutos mirando por la ventana sin pensar.",
+            "Día 304: Comprométete a 3 pausas conscientes mañana.",
+            "Día 305: Identifica un 'pensamiento automático negativo' que tuviste hoy.",
+            "Día 306: Pregúntale a un pensamiento: '¿Es esto un hecho o una opinión?'",
+            "Día 307: Escribe un pensamiento negativo y luego una respuesta alternativa.",
+            "Día 308: Identifica una 'distorsión cognitiva' (ej: catastrofismo, blanco o negro).",
+            "Día 309: Trata tus pensamientos como si fueran nubes que pasan.",
+            "Día 310: ¿Qué evidencia tienes para apoyar ese pensamiento?",
+            "Día 311: Escribe un pensamiento preocupante y luego un plan de acción.",
+            "Día 312: Haz una lista de 3 cosas que sabes que son verdad sobre ti.",
+            "Día 313: ¿Qué le dirías a un amigo con ese mismo pensamiento?",
+            "Día 314: Practica el 'descentramiento' (no eres tus pensamientos).",
+            "Día 315: Identifica un pensamiento que te hace sentir mal y déjalo ir.",
+            "Día 316: Escribe un pensamiento y luego evalúa su utilidad.",
+            "Día 317: ¿Cuál es el peor escenario? ¿Y el más probable?",
+            "Día 318: Haz una lista de 5 cosas que te distraen de pensar demasiado.",
+            "Día 319: Reemplaza 'debería' por 'podría' o 'elijo'.",
+            "Día 320: Escribe un pensamiento positivo para contrarrestar uno negativo.",
+            "Día 321: ¿Qué te enseña ese pensamiento sobre tus miedos?",
+            "Día 322: Practica la 'aceptación' de un pensamiento sin creerlo.",
+            "Día 323: Haz una lista de 3 cosas que te recuerdan tu fuerza.",
+            "Día 324: ¿Qué porcentaje de ese pensamiento es verdad?",
+            "Día 325: Escribe un pensamiento y luego un 'pensamiento de acción'.",
+            "Día 326: Evita la rumiación (pensar en exceso) por 10 minutos.",
+            "Día 327: ¿Qué pensamiento te gustaría tener más a menudo?",
+            "Día 328: Escribe un pensamiento y luego una 'alternativa más amable'.",
+            "Día 329: Haz una lista de 3 cosas que te hacen sentir competente.",
+            "Día 330: ¿Qué pensamiento te está robando energía hoy?",
+            "Día 331: Practica la 'defusión cognitiva' (observar el pensamiento como palabras).",
+            "Día 332: Escribe un pensamiento y luego evalúa su origen (pasado, miedo).",
+            "Día 333: Haz una pausa para notar la diferencia entre pensar y sentir.",
+            "Día 334: Comprométete a desafiar un pensamiento negativo mañana.",
+            "Día 335: Revisa tus entradas de Enero: ¿Qué has aprendido de tus emociones?",
+            "Día 336: Revisa tus entradas de Febrero: ¿Cuál fue tu logro más pequeño?",
+            "Día 337: Revisa tus entradas de Marzo: ¿Cómo mejoró tu conexión social?",
+            "Día 338: Revisa tus entradas de Abril: ¿Cuál fue tu técnica de manejo de estrés más efectiva?",
+            "Día 339: Revisa tus entradas de Mayo: ¿Cómo mejoró tu sueño o nutrición?",
+            "Día 340: Revisa tus entradas de Junio: ¿Cuál fue tu actividad física favorita?",
+            "Día 341: Revisa tus entradas de Julio: ¿Qué acción tomaste alineada con tus valores?",
+            "Día 342: Revisa tus entradas de Agosto: ¿Cómo practicaste la auto-compasión?",
+            "Día 343: Revisa tus entradas de Septiembre: ¿Mejoró tu comunicación?",
+            "Día 344: Revisa tus entradas de Octubre: ¿Cuál fue tu momento más consciente?",
+            "Día 345: Revisa tus entradas de Noviembre: ¿Qué pensamiento lograste desafiar?",
+            "Día 346: Calcula tu ánimo promedio del año (si tienes suficientes datos).",
+            "Día 347: Haz una lista de 5 cosas que lograste este año.",
+            "Día 348: ¿Qué fue lo más difícil que superaste?",
+            "Día 349: Escribe 3 cosas que quieres dejar atrás en el año viejo.",
+            "Día 350: ¿Qué te gustaría aprender o mejorar el próximo año?",
+            "Día 351: Haz una lista de 3 metas realistas para el próximo mes.",
+            "Día 352: ¿Qué hábito de bienestar quieres consolidar?",
+            "Día 353: Escribe una carta de agradecimiento a ti mismo por el esfuerzo de este año.",
+            "Día 354: Planifica una actividad de celebración para fin de año.",
+            "Día 355: ¿Qué necesitas para sentirte más apoyado el próximo año?",
+            "Día 356: Haz una lista de 3 cosas que te hicieron reír este año.",
+            "Día 357: ¿Qué te gustaría que fuera diferente en tu rutina diaria?",
+            "Día 358: Escribe una frase que resuma tu aprendizaje del año.",
+            "Día 359: Haz un plan de acción para tu meta más importante.",
+            "Día 360: ¿Qué persona te gustaría tener más cerca el próximo año?",
+            "Día 361: Haz una lista de 5 cosas que quieres experimentar.",
+            "Día 362: ¿Qué puedes hacer para ser más amable contigo mismo?",
+            "Día 363: Escribe una lista de 3 cosas que te hacen sentir orgulloso.",
+            "Día 364: Planifica tu primer día del año nuevo.",
+            "Día 365: Reflexiona sobre el progreso general de tu bienestar este año."
+        ];
+
+        // ==================== DATA MANAGEMENT ====================
+        const MODULES = [
+            'Conciencia Emocional',
+            'Activación Conductual',
+            'Conexión Social',
+            'Manejo del Estrés',
+            'Sueño y Nutrición',
+            'Ejercicio Físico',
+            'Valores y Propósito',
+            'Auto-Compasión',
+            'Habilidades de Comunicación',
+            'Mindfulness y Presencia',
+            'Gestión de Pensamientos',
+            'Revisión Anual y Metas'
+        ];
+
+        const MONTH_NAMES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        let entries = [];
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let currentView = 'calendar';
+        let editingEntryId = null;
+
+        // Initialize
+        function init() {
+            loadEntries();
+            setupEventListeners();
+            populateModuleSelect();
+            populateMonthFilter();
+            renderView();
+            updateDashboard();
+            loadTheme();
+        }
+
+        // Load entries from localStorage
+        function loadEntries() {
+            const stored = localStorage.getItem('entries');
+            entries = stored ? JSON.parse(stored) : [];
+        }
+
+        // Save entries to localStorage
+        function saveEntries() {
+            localStorage.setItem('entries', JSON.stringify(entries));
+        }
+
+        // Get day of year (1-365)
+        function getDayOfYear(dateStr) {
+            const date = new Date(dateStr);
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = date - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay);
+        }
+
+        // Get suggestion for a specific date
+        function getSuggestionForDate(dateStr) {
+            const dayOfYear = getDayOfYear(dateStr);
+            if (dayOfYear > 0 && dayOfYear <= DAILY_SUGGESTIONS.length) {
+                return DAILY_SUGGESTIONS[dayOfYear - 1];
+            }
+            return null;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentView = e.target.dataset.view;
+                    renderView();
+                });
+            });
+
+            // Modal controls
+            document.getElementById('newEntryBtn').addEventListener('click', openNewEntryModal);
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+            document.getElementById('entryForm').addEventListener('submit', saveEntry);
+
+            // Calendar navigation
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderView();
+            });
+
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderView();
+            });
+
+            // Mood slider
+            document.getElementById('moodSlider').addEventListener('input', (e) => {
+                document.getElementById('moodValue').textContent = e.target.value;
+            });
+
+            // Export/Import
+            document.getElementById('exportBtn').addEventListener('click', exportData);
+            document.getElementById('importBtn').addEventListener('click', () => {
+                document.getElementById('fileInput').click();
+            });
+            document.getElementById('fileInput').addEventListener('change', importData);
+
+            // Filters
+            document.getElementById('monthFilter').addEventListener('change', renderView);
+            document.getElementById('stateFilter').addEventListener('change', renderView);
+
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            // Modal close on background click
+            document.getElementById('entryModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('entryModal')) {
+                    closeModal();
+                }
+            });
+
+            // Date change to update suggestion
+            document.getElementById('entryDate').addEventListener('change', updateSuggestion);
+        }
+
+        // Populate module select
+        function populateModuleSelect() {
+            const select = document.getElementById('entryModule');
+            MODULES.forEach((module, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${index + 1}. ${module}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Populate month filter
+        function populateMonthFilter() {
+            const select = document.getElementById('monthFilter');
+            MONTH_NAMES.forEach((month, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = month;
+                select.appendChild(option);
+            });
+        }
+
+        // Update suggestion based on date
+        function updateSuggestion() {
+            const dateStr = document.getElementById('entryDate').value;
+            const suggestion = getSuggestionForDate(dateStr);
+            const suggestionBox = document.getElementById('suggestionBox');
+            const suggestionText = document.getElementById('suggestionText');
+
+            if (suggestion) {
+                suggestionText.textContent = suggestion;
+                suggestionBox.classList.remove('hidden');
+            } else {
+                suggestionBox.classList.add('hidden');
+            }
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openNewEntryModal() {
+            editingEntryId = null;
+            document.getElementById('modalTitle').textContent = 'Nueva Entrada';
+            document.getElementById('deleteBtn').style.display = 'none';
+            document.getElementById('entryForm').reset();
+            
+            const today = new Date();
+            document.getElementById('entryDate').valueAsDate = today;
+            document.getElementById('entryModule').value = today.getMonth();
+            document.getElementById('moodSlider').value = 5;
+            document.getElementById('moodValue').textContent = 5;
+            
+            updateSuggestion();
+            document.getElementById('entryModal').classList.add('show');
+        }
+
+        function openEditEntryModal(entryId) {
+            const entry = entries.find(e => e.id === entryId);
+            if (!entry) return;
+
+            editingEntryId = entryId;
+            document.getElementById('modalTitle').textContent = 'Editar Entrada';
+            document.getElementById('deleteBtn').style.display = 'inline-block';
+
+            const date = new Date(entry.date);
+            document.getElementById('entryDate').valueAsDate = date;
+            document.getElementById('entryModule').value = entry.module;
+            document.getElementById('moodSlider').value = entry.mood;
+            document.getElementById('moodValue').textContent = entry.mood;
+            document.getElementById('medication').checked = entry.medication;
+            document.getElementById('therapy').checked = entry.therapy;
+            document.getElementById('exercise').checked = entry.exercise;
+            document.getElementById('activity').value = entry.activity;
+            document.getElementById('notes').value = entry.notes;
+            document.getElementById('entryState').value = entry.state;
+
+            updateSuggestion();
+            document.getElementById('entryModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('entryModal').classList.remove('show');
+            editingEntryId = null;
+        }
+
+        function saveEntry(e) {
+            e.preventDefault();
+
+            const date = document.getElementById('entryDate').value;
+            const module = parseInt(document.getElementById('entryModule').value);
+            const mood = parseInt(document.getElementById('moodSlider').value);
+            const medication = document.getElementById('medication').checked;
+            const therapy = document.getElementById('therapy').checked;
+            const exercise = document.getElementById('exercise').checked;
+            const activity = document.getElementById('activity').value;
+            const notes = document.getElementById('notes').value;
+            const state = document.getElementById('entryState').value;
+
+            if (editingEntryId) {
+                const entry = entries.find(e => e.id === editingEntryId);
+                if (entry) {
+                    entry.date = date;
+                    entry.module = module;
+                    entry.mood = mood;
+                    entry.medication = medication;
+                    entry.therapy = therapy;
+                    entry.exercise = exercise;
+                    entry.activity = activity;
+                    entry.notes = notes;
+                    entry.state = state;
+                }
+            } else {
+                entries.push({
+                    id: Date.now().toString(),
+                    date,
+                    module,
+                    mood,
+                    medication,
+                    therapy,
+                    exercise,
+                    activity,
+                    notes,
+                    state
+                });
+            }
+
+            saveEntries();
+            closeModal();
+            renderView();
+            updateDashboard();
+        }
+
+        document.getElementById('deleteBtn').addEventListener('click', () => {
+            if (editingEntryId && confirm('¿Eliminar esta entrada?')) {
+                entries = entries.filter(e => e.id !== editingEntryId);
+                saveEntries();
+                closeModal();
+                renderView();
+                updateDashboard();
+            }
+        });
+
+        // ==================== RENDERING ====================
+        function renderView() {
+            if (currentView === 'calendar') {
+                renderCalendar();
+            } else if (currentView === 'kanban') {
+                renderKanban();
+            } else if (currentView === 'list') {
+                renderList();
+            }
+        }
+
+        function renderCalendar() {
+            document.getElementById('calendarView').classList.remove('hidden');
+            document.getElementById('kanbanView').classList.add('hidden');
+            document.getElementById('listView').classList.add('hidden');
+
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+
+            document.getElementById('calendarMonth').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            // Day headers
+            const dayHeaders = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            dayHeaders.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'day-header';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+
+            // Previous month days
+            const prevMonthLastDay = new Date(currentYear, currentMonth, 0).getDate();
+            for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell other-month';
+                cell.textContent = prevMonthLastDay - i;
+                grid.appendChild(cell);
+            }
+
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                cell.textContent = day;
+
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const entry = entries.find(e => e.date === dateStr);
+
+                if (entry) {
+                    cell.classList.add('has-entry');
+                    cell.classList.add(`mood-${entry.mood}`);
+                    cell.addEventListener('click', () => openEditEntryModal(entry.id));
+                } else {
+                    cell.addEventListener('click', () => {
+                        document.getElementById('entryDate').value = dateStr;
+                        openNewEntryModal();
+                    });
+                }
+
+                grid.appendChild(cell);
+            }
+
+            // Next month days
+            const totalCells = grid.children.length - 7; // Subtract day headers
+            const remainingCells = 42 - totalCells;
+            for (let day = 1; day <= remainingCells; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell other-month';
+                cell.textContent = day;
+                grid.appendChild(cell);
+            }
+        }
+
+        function renderKanban() {
+            document.getElementById('calendarView').classList.add('hidden');
+            document.getElementById('kanbanView').classList.remove('hidden');
+            document.getElementById('listView').classList.add('hidden');
+
+            const monthFilter = document.getElementById('monthFilter').value;
+            const stateFilter = document.getElementById('stateFilter').value;
+
+            let filtered = entries.filter(e => {
+                const entryDate = new Date(e.date);
+                if (monthFilter && entryDate.getMonth() !== parseInt(monthFilter)) return false;
+                if (stateFilter && e.state !== stateFilter) return false;
+                return true;
+            });
+
+            const kanbanView = document.getElementById('kanbanView');
+            kanbanView.innerHTML = '';
+
+            const states = ['pending', 'completed', 'review'];
+            const stateLabels = { pending: 'Pendiente', completed: 'Completado', review: 'Revisión' };
+
+            states.forEach(state => {
+                const column = document.createElement('div');
+                column.className = 'kanban-column';
+                column.innerHTML = `<h3>${stateLabels[state]}</h3>`;
+
+                const stateEntries = filtered.filter(e => e.state === state);
+                stateEntries.forEach(entry => {
+                    const card = document.createElement('div');
+                    card.className = 'kanban-card';
+                    card.innerHTML = `
+                        <div class="kanban-card-date">${entry.date}</div>
+                        <div class="kanban-card-mood">Ánimo: ${entry.mood}/10</div>
+                        <div class="kanban-card-activity">${entry.activity || 'Sin actividad'}</div>
+                    `;
+                    card.addEventListener('click', () => openEditEntryModal(entry.id));
+                    column.appendChild(card);
+                });
+
+                kanbanView.appendChild(column);
+            });
+        }
+
+        function renderList() {
+            document.getElementById('calendarView').classList.add('hidden');
+            document.getElementById('kanbanView').classList.add('hidden');
+            document.getElementById('listView').classList.remove('hidden');
+
+            const monthFilter = document.getElementById('monthFilter').value;
+            const stateFilter = document.getElementById('stateFilter').value;
+
+            let filtered = entries.filter(e => {
+                const entryDate = new Date(e.date);
+                if (monthFilter && entryDate.getMonth() !== parseInt(monthFilter)) return false;
+                if (stateFilter && e.state !== stateFilter) return false;
+                return true;
+            });
+
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const listContainer = document.getElementById('listContainer');
+            listContainer.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = '<p class="text-center">No hay entradas para mostrar.</p>';
+                return;
+            }
+
+            filtered.forEach(entry => {
+                const item = document.createElement('div');
+                item.style.cssText = 'background-color: var(--bg-secondary-light); border: 1px solid var(--border-light); border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem; cursor: pointer;';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">${entry.date}</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500); margin-bottom: 0.5rem;">${MODULES[entry.module]}</div>
+                            <div style="font-size: 0.875rem; margin-bottom: 0.5rem;"><strong>Ánimo:</strong> ${entry.mood}/10</div>
+                            <div style="font-size: 0.875rem;"><strong>Actividad:</strong> ${entry.activity || 'Sin actividad'}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="display: inline-block; padding: 0.25rem 0.75rem; background-color: var(--primary); color: white; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">${entry.state}</span>
+                        </div>
+                    </div>
+                `;
+                item.addEventListener('click', () => openEditEntryModal(entry.id));
+                listContainer.appendChild(item);
+            });
+        }
+
+        // ==================== DASHBOARD ====================
+        function updateDashboard() {
+            const completed = entries.filter(e => e.state === 'completed').length;
+            document.getElementById('completedCount').textContent = completed;
+
+            const moods = entries.map(e => e.mood);
+            const avgMood = moods.length > 0 ? (moods.reduce((a, b) => a + b, 0) / moods.length).toFixed(1) : '-';
+            document.getElementById('avgMood').textContent = avgMood;
+
+            // Calculate streak
+            let streak = 0;
+            const today = new Date();
+            for (let i = 0; i < 365; i++) {
+                const checkDate = new Date(today);
+                checkDate.setDate(checkDate.getDate() - i);
+                const dateStr = checkDate.toISOString().split('T')[0];
+                if (entries.some(e => e.date === dateStr && e.state === 'completed')) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            document.getElementById('streak').textContent = streak;
+
+            const currentModule = MODULES[new Date().getMonth()];
+            document.getElementById('currentModule').textContent = currentModule;
+        }
+
+        // ==================== EXPORT/IMPORT ====================
+        function exportData() {
+            const dataStr = JSON.stringify(entries, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `bienestar_masculino_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const imported = JSON.parse(event.target.result);
+                    if (Array.isArray(imported)) {
+                        entries = imported;
+                        saveEntries();
+                        renderView();
+                        updateDashboard();
+                        alert('Datos importados exitosamente');
+                    }
+                } catch (error) {
+                    alert('Error al importar datos: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== THEME ====================
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            updateThemeButton();
+        }
+
+        function loadTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
